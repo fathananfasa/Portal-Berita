@@ -28,6 +28,7 @@ class CommentController extends Controller
         }
 
         $comment->loadMissing('article');
+        abort_unless($comment->article?->isPublished(), 404);
 
         Comment::create([
             'article_id' => $comment->article_id,
@@ -46,6 +47,7 @@ class CommentController extends Controller
         }
 
         $comment->loadMissing('article');
+        abort_unless($comment->article?->isPublished(), 404);
 
         $userId = (int) auth()->id();
 

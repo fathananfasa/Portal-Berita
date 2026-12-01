@@ -82,6 +82,24 @@ class CommentTest extends TestCase
         $this->assertDatabaseMissing('comments', ['article_id' => $draft->id]);
     }
 
+    public function test_draft_article_comments_cannot_be_replied_to_or_liked(): void
+    {
+        $reader = User::factory()->create();
+        $draft = Article::factory()->draft()->create();
+        $comment = Comment::factory()->for($draft)->create();
+
+        $this->actingAs($reader)
+            ->post(route('comments.reply', $comment), ['body' => 'Balasan draf'])
+            ->assertNotFound();
+
+        $this->actingAs($reader)
+            ->post(route('comments.like', $comment))
+            ->assertNotFound();
+
+        $this->assertDatabaseMissing('comments', ['parent_id' => $comment->id]);
+        $this->assertDatabaseCount('comment_likes', 0);
+    }
+
     public function test_comment_body_is_validated(): void
     {
         $reader = User::factory()->create();
