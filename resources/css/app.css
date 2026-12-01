@@ -1,3 +1,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes trending-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.trending-carousel-track {
+    display: flex;
+    width: max-content;
+    animation: trending-scroll 45s linear infinite;
+}
+
+.trending-carousel:hover .trending-carousel-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trending-carousel-track {
+        animation: none;
+    }
+}

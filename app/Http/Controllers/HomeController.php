@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Services\TrendingService;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(): View
+    public function index(TrendingService $trendingService): View
     {
         $articles = Article::published()
             ->with('category')
@@ -28,10 +29,13 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get();
 
+        $trendingArticles = $trendingService->trending(15);
+
         return view('home', [
             'articles' => $articles,
             'recentCategories' => $recentCategories,
             'sidebarCategories' => $sidebarCategories,
+            'trendingArticles' => $trendingArticles,
         ]);
     }
 }

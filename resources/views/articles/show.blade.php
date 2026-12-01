@@ -65,6 +65,6 @@
 
         <x-comment-section :article="$article" />
 
-        <x-recommendation-section :article="$article" />
+        <x-recommendation-section :article="$article" :recommendations="$recommendations ?? null" />
     </div>
 @endsection

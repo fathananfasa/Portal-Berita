@@ -4,7 +4,20 @@
 
 @section('content')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-        {{-- Bagian carousel tren akan ditambahkan di sini --}}
+        @if (($trendingArticles ?? collect())->isNotEmpty())
+            <section aria-labelledby="trending-articles-heading">
+                <div class="flex items-baseline justify-between border-b-2 border-stone-900 pb-3 mb-6">
+                    <h2 id="trending-articles-heading" class="text-2xl font-bold tracking-tight text-stone-900">
+                        Berita Tren
+                    </h2>
+                    <span class="text-xs font-medium uppercase tracking-wider text-red-700">
+                        7 Hari Terakhir
+                    </span>
+                </div>
+
+                <x-trending-carousel :articles="$trendingArticles" />
+            </section>
+        @endif
 
         <section aria-labelledby="latest-articles-heading">
             <div class="flex items-baseline justify-between border-b-2 border-stone-900 pb-3 mb-6">
