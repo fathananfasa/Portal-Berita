@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\CommentController as AdminCommentController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
@@ -35,6 +36,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('articles', AdminArticleController::class)->except(['show']);
     Route::post('/articles/{article}/publish', [AdminArticleController::class, 'publish'])->name('articles.publish');
+    Route::get('/komentar', [AdminCommentController::class, 'index'])->name('comments.index');
+    Route::patch('/komentar/{comment}/hide', [AdminCommentController::class, 'hide'])->name('comments.hide');
+    Route::delete('/komentar/{comment}', [AdminCommentController::class, 'destroy'])->name('comments.destroy');
 });
 
 require __DIR__.'/auth.php';
