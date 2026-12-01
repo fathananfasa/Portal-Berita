@@ -21,5 +21,12 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        if (! User::query()->where('role', 'admin')->exists()) {
+            User::factory()->admin()->create([
+                'name' => 'Admin',
+                'email' => 'admin@portal.test',
+            ]);
+        }
     }
 }
