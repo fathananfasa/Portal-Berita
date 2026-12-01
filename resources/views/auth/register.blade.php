@@ -49,4 +49,13 @@
             </x-primary-button>
         </div>
     </form>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+        <a
+            href="{{ route('google.redirect') }}"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150"
+        >
+            Lanjut dengan Google
+        </a>
+    </div>
 </x-guest-layout>
