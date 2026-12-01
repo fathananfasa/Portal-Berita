@@ -58,7 +58,7 @@
                 @endif
 
                 <div class="prose prose-stone max-w-none text-stone-800 leading-relaxed space-y-4">
-                    {!! strip_tags($article->body, '<p><br><strong><em><ul><ol><li><a>') !!}
+                    {!! $article->sanitizedBody() !!}
                 </div>
             </div>
         </article>

@@ -36,4 +36,27 @@ class ArticlePageTest extends TestCase
 
         $this->get(route('articles.show', $article))->assertNotFound();
     }
+
+    public function test_article_body_strips_disallowed_tags_and_all_attributes(): void
+    {
+        $article = Article::factory()->published()->create([
+            'image_path' => null,
+            'body' => '<p onclick="alert(1)" class="evil">Paragraf <strong>aman</strong> dan <em>miring</em>.</p>'
+                .'<ul><li style="color:red">Poin <a href="javascript:alert(1)" onmouseover="evil()">tautan</a></li></ul>'
+                .'<img src="x" onerror="alert(1)"><iframe src="https://evil.example"></iframe><script>alert(1)</script>',
+        ]);
+
+        $this->get(route('articles.show', $article))
+            ->assertOk()
+            ->assertSee('<p>Paragraf <strong>aman</strong> dan <em>miring</em>.</p>', false)
+            ->assertSee('<ul><li>Poin <a>tautan</a></li></ul>', false)
+            ->assertDontSee('onclick', false)
+            ->assertDontSee('onmouseover', false)
+            ->assertDontSee('onerror', false)
+            ->assertDontSee('javascript:', false)
+            ->assertDontSee('<img', false)
+            ->assertDontSee('<iframe', false)
+            ->assertDontSee('<script>alert(1)', false)
+            ->assertDontSee('alert(1)', false);
+    }
 }

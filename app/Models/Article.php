@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use Database\Factories\ArticleFactory;
+use DOMComment;
+use DOMDocument;
+use DOMElement;
+use DOMNode;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -61,5 +65,83 @@ class Article extends Model
     public function articleViews(): HasMany
     {
         return $this->hasMany(ArticleView::class);
+    }
+
+    public function sanitizedBody(): string
+    {
+        $html = (string) ($this->body ?? '');
+
+        if (trim($html) === '') {
+            return '';
+        }
+
+        $allowedTags = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'a'];
+        $dom = new DOMDocument;
+        $previous = libxml_use_internal_errors(true);
+        $dom->loadHTML('<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><div id="sanitized-root">'.$html.'</div></body></html>');
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $root = $dom->getElementById('sanitized-root');
+
+        if (! $root instanceof DOMElement) {
+            return '';
+        }
+
+        $sanitizeNode = function (DOMNode $node) use (&$sanitizeNode, $allowedTags): void {
+            $children = [];
+
+            foreach ($node->childNodes as $child) {
+                $children[] = $child;
+            }
+
+            foreach ($children as $child) {
+                if ($child instanceof DOMComment) {
+                    $node->removeChild($child);
+
+                    continue;
+                }
+
+                if ($child instanceof DOMElement) {
+                    $tag = strtolower($child->tagName);
+
+                    if (in_array($tag, ['script', 'style'], true)) {
+                        $node->removeChild($child);
+
+                        continue;
+                    }
+
+                    $sanitizeNode($child);
+
+                    if (! in_array($tag, $allowedTags, true)) {
+                        while ($child->firstChild !== null) {
+                            $node->insertBefore($child->firstChild, $child);
+                        }
+
+                        $node->removeChild($child);
+
+                        continue;
+                    }
+
+                    while ($child->attributes->length > 0) {
+                        $attribute = $child->attributes->item(0);
+
+                        if ($attribute !== null) {
+                            $child->removeAttributeNode($attribute);
+                        }
+                    }
+                }
+            }
+        };
+
+        $sanitizeNode($root);
+
+        $output = '';
+
+        foreach ($root->childNodes as $child) {
+            $output .= $dom->saveHTML($child);
+        }
+
+        return $output;
     }
 }
