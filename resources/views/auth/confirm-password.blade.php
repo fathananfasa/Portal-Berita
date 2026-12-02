@@ -1,27 +1,21 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+    <div>
+        <p class="label-mono">Area aman</p>
+        <h1 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">Konfirmasi kata sandi</h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Ini area terbatas. Konfirmasi kata sandi Anda sebelum melanjutkan.
+        </p>
     </div>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
+    <form method="POST" action="{{ route('password.confirm') }}" class="mt-6 space-y-4">
         @csrf
 
-        <!-- Password -->
         <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
+            <x-input-label for="password" :value="__('Kata sandi')" />
+            <x-text-input id="password" class="mt-1.5 block w-full" type="password" name="password" required autocomplete="current-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+        <button type="submit" class="btn-primary w-full py-2.5">Konfirmasi</button>
     </form>
 </x-guest-layout>
