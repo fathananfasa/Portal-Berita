@@ -6,9 +6,8 @@
     <div class="wrap py-12 lg:py-16">
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <x-application-logo class="h-10 w-10 text-paper" />
-                    <span class="font-display text-2xl font-extrabold uppercase tracking-[-0.02em]">{{ config('app.name', 'Portal Berita') }}</span>
+                <a href="{{ route('home') }}" class="inline-flex items-center">
+                    <x-application-logo class="h-10 w-auto" />
                 </a>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/65">
                     Berita terkini yang terkurasi, disusun agar mudah ditemukan dan nyaman dibaca. Diskusi pembaca hidup di setiap artikel.

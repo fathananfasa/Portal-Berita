@@ -8,6 +8,8 @@
 
         <title>@yield('title', 'Ruang Redaksi — '.config('app.name', 'Portal Berita'))</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
@@ -30,7 +32,7 @@
                             </svg>
                         </button>
                         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                            <x-application-logo class="h-7 w-7 text-paper" />
+                            <x-application-logo class="h-6 w-auto" />
                             <span class="font-display text-sm font-extrabold uppercase tracking-tight">Ruang Redaksi</span>
                         </a>
                     </div>
@@ -56,10 +58,10 @@
             >
                 <div class="flex h-16 items-center justify-between border-b border-paper/10 px-5">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                        <x-application-logo class="h-8 w-8 text-paper" />
+                        <x-application-logo class="h-7 w-auto" />
                         <span class="flex flex-col leading-none">
                             <span class="font-display text-sm font-extrabold uppercase tracking-tight">Ruang Redaksi</span>
-                            <span class="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-paper/45">{{ config('app.name', 'Portal Berita') }}</span>
+                            <span class="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-paper/45">{{ config('app.name', 'WinniCode') }}</span>
                         </span>
                     </a>
 

@@ -32,7 +32,7 @@
 
         @if (! $lead)
             <div class="border border-line bg-paper-raised px-6 py-16 text-center">
-                <x-application-logo class="mx-auto h-12 w-12 text-line-strong" />
+                <x-application-logo class="mx-auto h-8 w-auto opacity-60" />
                 <h1 class="mt-5 font-display text-2xl font-extrabold tracking-tight text-ink">
                     {{ $isSearching ? 'Belum ada berita yang cocok' : 'Belum ada berita terbit' }}
                 </h1>

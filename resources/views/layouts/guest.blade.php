@@ -10,6 +10,8 @@
 
         <title>{{ config('app.name', 'Portal Berita') }}</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
@@ -28,9 +30,8 @@
                     </svg>
                 </div>
 
-                <a href="{{ route('home') }}" class="relative flex items-center gap-3">
-                    <x-application-logo class="h-10 w-10 text-paper" />
-                    <span class="font-display text-2xl font-extrabold uppercase tracking-[-0.02em]">{{ config('app.name', 'Portal Berita') }}</span>
+                <a href="{{ route('home') }}" class="relative flex items-center">
+                    <x-application-logo class="h-10 w-auto" />
                 </a>
 
                 <div class="relative max-w-md">
@@ -62,9 +63,8 @@
             <main class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:col-span-7 lg:py-12">
                 <div class="w-full max-w-md">
                     <div class="mb-8 flex items-center gap-3 lg:hidden">
-                        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                            <x-application-logo class="h-9 w-9 text-ink" />
-                            <span class="font-display text-xl font-extrabold uppercase tracking-[-0.02em]">{{ config('app.name', 'Portal Berita') }}</span>
+                        <a href="{{ route('home') }}" class="flex items-center">
+                            <x-application-logo class="h-8 w-auto" />
                         </a>
                     </div>
 

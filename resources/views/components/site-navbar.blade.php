@@ -37,15 +37,10 @@
     <header class="border-b border-line bg-paper-raised">
         <div class="wrap">
             <div class="flex items-center gap-3 py-4 md:gap-8 md:py-5">
-                <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3 text-ink" aria-label="{{ config('app.name', 'Portal Berita') }} — beranda">
-                    <x-application-logo class="h-9 w-9 shrink-0 text-ink transition group-hover:text-accent md:h-11 md:w-11" />
-                    <span class="flex flex-col leading-none">
-                        <span class="font-display text-[22px] font-extrabold uppercase leading-none tracking-[-0.03em] md:text-[28px]">
-                            {{ config('app.name', 'Portal Berita') }}
-                        </span>
-                        <span class="mt-1.5 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-ink-muted sm:block">
-                            Berita terkini &middot; terkurasi
-                        </span>
+                <a href="{{ route('home') }}" class="group flex shrink-0 flex-col items-start leading-none" aria-label="{{ config('app.name', 'WinniCode') }} — beranda">
+                    <x-application-logo class="h-8 w-auto shrink-0 transition group-hover:opacity-75 md:h-10" />
+                    <span class="mt-1.5 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-ink-muted sm:block">
+                        Berita terkini &middot; terkurasi
                     </span>
                 </a>
 
@@ -203,8 +198,7 @@
     >
         <div class="flex items-center justify-between border-b border-line px-5 py-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <x-application-logo class="h-8 w-8 text-ink" />
-                <span class="font-display text-lg font-extrabold uppercase tracking-tight">{{ config('app.name', 'Portal Berita') }}</span>
+                <x-application-logo class="h-7 w-auto" />
             </a>
             <button
                 type="button"

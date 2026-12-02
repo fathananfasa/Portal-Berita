@@ -8,6 +8,8 @@
 
         <title>@yield('title', 'Akun Pembaca — '.config('app.name', 'Portal Berita'))</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />

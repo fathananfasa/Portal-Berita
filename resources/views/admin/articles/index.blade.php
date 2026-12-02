@@ -75,7 +75,7 @@
 
             @if ($articles->isEmpty())
                 <div class="px-6 py-16 text-center">
-                    <x-application-logo class="mx-auto h-12 w-12 text-line-strong" />
+                    <x-application-logo class="mx-auto h-8 w-auto opacity-60" />
                     <h2 class="mt-4 font-display text-xl font-bold text-ink">
                         {{ $search !== '' ? 'Tidak ada artikel yang cocok' : 'Belum ada artikel' }}
                     </h2>
