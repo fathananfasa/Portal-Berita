@@ -2,6 +2,204 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+        scroll-padding-top: 7rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink;
+        font-feature-settings: 'ss01' 1;
+    }
+
+    ::selection {
+        background-color: #c8401a;
+        color: #f8f9f3;
+    }
+
+    :focus-visible {
+        outline: 2px solid #c8401a;
+        outline-offset: 2px;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #b2b8a6 #eeefe7;
+    }
+
+    *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: #eeefe7;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background: #b2b8a6;
+        border: 2px solid #eeefe7;
+        border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background: #5f6a62;
+    }
+
+    ::placeholder {
+        color: #5f6a62;
+        opacity: 1;
+    }
+
+    input[type='file']::file-selector-button {
+        @apply mr-3 cursor-pointer rounded-sm border border-line-strong bg-paper-raised px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft transition;
+    }
+
+    input[type='file']::file-selector-button:hover {
+        @apply border-ink-muted bg-paper-deep text-ink;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8;
+    }
+
+    .label-mono {
+        @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-muted;
+    }
+
+    .rule-top {
+        @apply border-t border-line;
+    }
+
+    .link-ink {
+        @apply underline decoration-line-strong decoration-1 underline-offset-4 transition hover:decoration-accent;
+    }
+
+    .link-accent {
+        @apply font-medium text-accent underline decoration-accent/40 decoration-1 underline-offset-4 transition hover:decoration-accent;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 text-sm font-semibold leading-none transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-accent text-white shadow-sm hover:bg-accent-dark active:translate-y-px;
+    }
+
+    .btn-ink {
+        @apply btn bg-ink text-paper-raised hover:bg-moss active:translate-y-px;
+    }
+
+    .btn-outline {
+        @apply btn border border-line-strong bg-paper-raised text-ink hover:border-ink hover:bg-white;
+    }
+
+    .btn-ghost {
+        @apply btn text-ink-soft hover:bg-paper-deep hover:text-ink;
+    }
+
+    .btn-danger {
+        @apply btn border border-signal-red/30 bg-white text-signal-red hover:bg-signal-red hover:text-white;
+    }
+
+    .field {
+        @apply w-full rounded border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink shadow-none transition placeholder:text-ink-muted focus:border-accent focus:ring-1 focus:ring-accent;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-xs border border-line px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-soft;
+    }
+
+    .surface {
+        @apply border border-line bg-paper-raised;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- Reading column ---------- */
+
+.article-body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.72;
+    color: #1c2620;
+}
+
+.article-body > * + * {
+    margin-top: 1.5em;
+}
+
+.article-body p:first-of-type::first-letter {
+    float: left;
+    margin: 0.06em 0.1em 0 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 3.9em;
+    font-weight: 700;
+    line-height: 0.8;
+    color: #c8401a;
+}
+
+.article-body strong {
+    font-weight: 600;
+    color: #111a15;
+}
+
+.article-body a {
+    color: #a43010;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.article-body ul,
+.article-body ol {
+    padding-left: 1.4em;
+}
+
+.article-body ul {
+    list-style: disc;
+}
+
+.article-body ol {
+    list-style: decimal;
+}
+
+.article-body li + li {
+    margin-top: 0.45em;
+}
+
+.article-body br {
+    display: block;
+    content: '';
+    margin-top: 0.75em;
+}
+
+/* ---------- Trending ticker ---------- */
+
 @keyframes trending-scroll {
     0% {
         transform: translateX(0);
@@ -15,10 +213,11 @@
 .trending-carousel-track {
     display: flex;
     width: max-content;
-    animation: trending-scroll 45s linear infinite;
+    animation: trending-scroll 55s linear infinite;
 }
 
-.trending-carousel:hover .trending-carousel-track {
+.trending-carousel:hover .trending-carousel-track,
+.trending-carousel:focus-within .trending-carousel-track {
     animation-play-state: paused;
 }
 
@@ -26,4 +225,47 @@
     .trending-carousel-track {
         animation: none;
     }
+}
+
+/* ---------- One authored entrance ---------- */
+
+@keyframes story-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.story-lead {
+    animation: story-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-lead {
+        animation: none;
+    }
+}
+
+/* ---------- Reading progress ---------- */
+
+.reading-progress {
+    transform-origin: left center;
+    transform: scaleX(var(--progress, 0));
+    transition: transform 80ms linear;
+}
+
+/* ---------- Article cover fallback ---------- */
+
+.cover-fallback {
+    background-color: #e1e3d7;
+    background-image:
+        linear-gradient(135deg, rgba(30, 70, 56, 0.12) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(30, 70, 56, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(200, 64, 26, 0.08) 25%, transparent 25%);
+    background-size: 24px 24px;
 }
