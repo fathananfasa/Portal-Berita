@@ -29,7 +29,7 @@
                     <div class="wrap">
                         <nav class="flex items-stretch gap-1 overflow-x-auto" aria-label="Navigasi akun">
                             <a
-                                href="{{ route('dashboard') }}"
+                                href="{{ route('profile.update') }}"
                                 class="flex shrink-0 items-center gap-2 border-b-2 px-3 py-3.5 text-[12px] font-semibold uppercase tracking-[0.08em] transition {{ request()->routeIs('dashboard') ? 'border-accent text-accent' : 'border-transparent text-ink-soft hover:border-line-strong hover:text-ink' }}"
                                 @if (request()->routeIs('dashboard')) aria-current="page" @endif
                             >
