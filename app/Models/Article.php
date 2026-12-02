@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 #[Fillable(['title', 'slug', 'category_id', 'user_id', 'image_path', 'body', 'status', 'published_at'])]
 class Article extends Model
@@ -67,12 +69,51 @@ class Article extends Model
         return $this->hasMany(ArticleView::class);
     }
 
+    public function imageUrl(): ?string
+    {
+        if (blank($this->image_path)) {
+            return null;
+        }
+
+        if (Str::startsWith($this->image_path, ['http://', 'https://', '/'])) {
+            return $this->image_path;
+        }
+
+        return Storage::disk('public')->url($this->image_path);
+    }
+
+    public function excerpt(int $limit = 180): string
+    {
+        $text = preg_replace('/<(script|style)\b[^>]*>.*?<\/\1>/is', ' ', (string) $this->body) ?? '';
+
+        return Str::limit(
+            Str::squish(strip_tags($text)),
+            $limit
+        );
+    }
+
+    public function readingMinutes(): int
+    {
+        $words = Str::wordCount(strip_tags((string) $this->body));
+
+        return max(1, (int) ceil($words / 200));
+    }
+
     public function sanitizedBody(): string
     {
         $html = (string) ($this->body ?? '');
 
         if (trim($html) === '') {
             return '';
+        }
+
+        if (! preg_match('/<[a-z][^>]*>/i', $html)) {
+            $paragraphs = preg_split('/\R{2,}/u', trim($html)) ?: [];
+
+            return collect($paragraphs)
+                ->filter(fn (string $paragraph) => trim($paragraph) !== '')
+                ->map(fn (string $paragraph) => '<p>'.nl2br(e(trim($paragraph)), false).'</p>')
+                ->implode("\n");
         }
 
         $allowedTags = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'a'];

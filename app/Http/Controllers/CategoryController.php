@@ -30,6 +30,7 @@ class CategoryController extends Controller
             ->values();
 
         $sidebarCategories = Category::query()
+            ->withCount(['articles' => fn ($query) => $query->where('status', 'published')])
             ->orderBy('name')
             ->get();
 

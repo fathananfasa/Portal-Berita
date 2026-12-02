@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Category;
 use App\Services\TrendingService;
 use App\Services\VisitorKeyResolver;
 use Illuminate\Http\Request;
@@ -30,9 +31,16 @@ class ArticleController extends Controller
             );
         }
 
+        $sidebarCategories = Category::query()
+            ->withCount(['articles' => fn ($query) => $query->where('status', 'published')])
+            ->orderBy('name')
+            ->get();
+
         return view('articles.show', [
             'article' => $article,
             'recommendations' => $trendingService->recommendations($article, 15),
+            'trendingArticles' => $trendingService->trending(5),
+            'sidebarCategories' => $sidebarCategories,
         ]);
     }
 }
