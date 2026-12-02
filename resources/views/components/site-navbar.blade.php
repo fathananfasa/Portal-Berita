@@ -4,69 +4,118 @@
 ])
 
 @php
-    $sidebarCategories ??= \App\Models\Category::query()->orderBy('name')->get();
-    $recentCategories ??= \App\Models\Article::published()
-        ->with('category')
-        ->latest('published_at')
-        ->latest('id')
-        ->take(12)
-        ->get()
-        ->pluck('category')
-        ->filter()
-        ->unique('id')
-        ->take(5)
-        ->values();
+    $allCategories = $sidebarCategories ?? \App\Models\Category::query()->orderBy('name')->get();
+    $activeCategory = request()->routeIs('categories.show') ? request()->route('category') : null;
+    $searchValue = (string) request()->query('q');
+    $today = now()->locale('id')->translatedFormat('l, j F Y');
 @endphp
 
-<div x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-4">
-                <div class="flex items-center gap-4 sm:gap-6">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 text-stone-900 hover:text-red-700 transition">
-                        <x-application-logo class="h-8 w-8 fill-current text-red-700" />
-                        <span class="font-bold text-lg tracking-tight">{{ config('app.name', 'Portal Berita') }}</span>
-                    </a>
+<div
+    x-data="{ menuOpen: false }"
+    @keydown.escape.window="menuOpen = false"
+    @keydown.window.slash.prevent="if (! ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { $refs.search?.focus(); }"
+>
+    <div class="hidden border-b border-ink bg-ink text-paper md:block">
+        <div class="wrap flex h-9 items-center justify-between gap-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/70">
+                {{ $today }}
+            </p>
+            <div class="flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/70">
+                <span>Edisi Digital</span>
+                @if (\Illuminate\Support\Facades\Route::has('home'))
+                    <a href="{{ route('home') }}#tren" class="transition hover:text-paper">Tren 7 Hari</a>
+                @endif
+                @auth
+                    <span class="text-paper">{{ auth()->user()->name }}</span>
+                @else
+                    <a href="{{ route('login') }}" class="transition hover:text-paper">masuk</a>
+                @endauth
+            </div>
+        </div>
+    </div>
 
+    <header class="border-b border-line bg-paper-raised">
+        <div class="wrap">
+            <div class="flex items-center gap-3 py-4 md:gap-8 md:py-5">
+                <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-3 text-ink" aria-label="{{ config('app.name', 'Portal Berita') }} — beranda">
+                    <x-application-logo class="h-9 w-9 shrink-0 text-ink transition group-hover:text-accent md:h-11 md:w-11" />
+                    <span class="flex flex-col leading-none">
+                        <span class="font-display text-[22px] font-extrabold uppercase leading-none tracking-[-0.03em] md:text-[28px]">
+                            {{ config('app.name', 'Portal Berita') }}
+                        </span>
+                        <span class="mt-1.5 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-ink-muted sm:block">
+                            Berita terkini &middot; terkurasi
+                        </span>
+                    </span>
+                </a>
+
+                <form method="GET" action="{{ route('home') }}" role="search" class="ml-auto hidden w-full max-w-xs lg:block xl:max-w-sm">
+                    <label for="search-desktop" class="sr-only">Cari berita</label>
+                    <div class="flex items-center gap-2 border border-line-strong bg-white px-3 py-2 transition focus-within:border-accent focus-within:ring-1 focus-within:ring-accent">
+                        <svg class="h-4 w-4 shrink-0 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                        </svg>
+                        <input
+                            id="search-desktop"
+                            x-ref="search"
+                            type="search"
+                            name="q"
+                            value="{{ $searchValue }}"
+                            placeholder="Cari berita, topik, atau peristiwa"
+                            autocomplete="off"
+                            class="w-full border-0 bg-transparent p-0 text-[13px] text-ink placeholder:text-ink-muted focus:ring-0"
+                        />
+                        <kbd class="hidden shrink-0 rounded-xs border border-line bg-paper px-1.5 py-0.5 font-mono text-[10px] text-ink-muted xl:block">/</kbd>
+                    </div>
+                </form>
+
+                <div class="ml-auto flex items-center gap-2 lg:ml-0">
                     <button
                         type="button"
-                        @click="sidebarOpen = true"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 bg-stone-50 text-sm font-medium text-stone-800 hover:bg-stone-100 hover:border-stone-400 focus:outline-none focus:ring-2 focus:ring-red-600 transition"
-                        aria-label="Buka menu kategori"
-                    >☰ menu</button>
-                </div>
+                        @click="menuOpen = true"
+                        class="inline-flex items-center gap-2 rounded border border-line-strong bg-paper-raised px-3 py-2 text-[13px] font-semibold text-ink transition hover:border-ink hover:bg-white"
+                        aria-label="Buka menu kategori dan navigasi"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round" />
+                        </svg>
+                        <span class="hidden sm:inline">Menu</span>
+                        <span class="sr-only">☰ menu</span>
+                    </button>
 
-                <div class="flex items-center gap-3">
                     @guest
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-flex items-center px-4 py-2 rounded-md bg-stone-900 text-white text-sm font-medium hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 transition"
-                        >masuk</a>
+                        <a href="{{ route('login') }}" class="btn-ink px-4 py-2 text-[13px]">Masuk</a>
                     @endguest
 
                     @auth
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
-                                <button
-                                    type="button"
-                                    class="inline-flex items-center px-3 py-2 border border-stone-200 text-sm leading-4 font-medium rounded-md text-stone-700 bg-white hover:bg-stone-50 hover:text-stone-900 focus:outline-none transition"
-                                >
-                                    <span>{{ Auth::user()->name }}</span>
-                                    <svg class="ms-1.5 h-4 w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <button type="button" class="inline-flex items-center gap-2 rounded border border-line bg-paper-raised py-1.5 pe-3 ps-1.5 text-[13px] font-semibold text-ink transition hover:border-ink hover:bg-white">
+                                    <span class="flex h-6 w-6 items-center justify-center rounded-xs bg-moss font-mono text-[11px] font-medium text-paper">
+                                        {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}
+                                    </span>
+                                    <span class="hidden max-w-24 truncate sm:block">{{ auth()->user()->name }}</span>
+                                    <svg class="h-3.5 w-3.5 text-ink-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                                     </svg>
                                 </button>
                             </x-slot>
 
                             <x-slot name="content">
-                                @if (Auth::user()->isAdmin() && \Illuminate\Support\Facades\Route::has('admin.dashboard'))
+                                <div class="border-b border-line px-4 py-3">
+                                    <p class="truncate text-sm font-semibold text-ink">{{ auth()->user()->name }}</p>
+                                    <p class="truncate font-mono text-[10px] text-ink-muted">{{ auth()->user()->email }}</p>
+                                </div>
+
+                                @if (auth()->user()->isAdmin() && \Illuminate\Support\Facades\Route::has('admin.dashboard'))
                                     <x-dropdown-link :href="route('admin.dashboard')">
-                                        Dashboard Admin
+                                        Ruang Redaksi
                                     </x-dropdown-link>
                                 @endif
 
                                 <x-dropdown-link :href="route('profile.edit')">
-                                    {{ __('Profile') }}
+                                    Pengaturan Akun
                                 </x-dropdown-link>
 
                                 <form method="POST" action="{{ route('logout') }}">
@@ -75,7 +124,7 @@
                                         :href="route('logout')"
                                         onclick="event.preventDefault(); this.closest('form').submit();"
                                     >
-                                        {{ __('Log Out') }}
+                                        Keluar
                                     </x-dropdown-link>
                                 </form>
                             </x-slot>
@@ -83,91 +132,153 @@
                     @endauth
                 </div>
             </div>
+
+            <form method="GET" action="{{ route('home') }}" role="search" class="pb-4 lg:hidden">
+                <label for="search-mobile-top" class="sr-only">Cari berita</label>
+                <div class="flex items-center gap-2 border border-line-strong bg-white px-3 py-2.5 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent">
+                    <svg class="h-4 w-4 shrink-0 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                    </svg>
+                    <input
+                        id="search-mobile-top"
+                        type="search"
+                        name="q"
+                        value="{{ $searchValue }}"
+                        placeholder="Cari berita, topik, atau peristiwa"
+                        autocomplete="off"
+                        class="w-full border-0 bg-transparent p-0 text-sm text-ink placeholder:text-ink-muted focus:ring-0"
+                    />
+                </div>
+            </form>
         </div>
 
-        @if ($recentCategories->isNotEmpty())
-            <nav aria-label="Kategori berita terbaru" class="border-t border-stone-100 bg-stone-50/80">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center gap-2 overflow-x-auto py-2.5 no-scrollbar">
-                        @foreach ($recentCategories as $navCategory)
-                            @php
-                                $isActive = request()->routeIs('categories.show')
-                                    && request()->route('category')?->is($navCategory);
-                            @endphp
-                            <a
-                                href="{{ route('categories.show', $navCategory) }}"
-                                class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition {{ $isActive ? 'bg-red-700 text-white' : 'bg-white text-stone-700 border border-stone-200 hover:border-red-300 hover:text-red-700' }}"
-                            >
-                                {{ $navCategory->name }}
-                            </a>
-                        @endforeach
-                    </div>
+        <nav aria-label="Kategori berita" class="border-t border-line">
+            <div class="wrap">
+                <div class="no-scrollbar flex items-stretch gap-1 overflow-x-auto">
+                    <a
+                        href="{{ route('home') }}"
+                        class="flex shrink-0 items-center border-b-2 px-3 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] transition {{ request()->routeIs('home') && ! $activeCategory ? 'border-accent text-accent' : 'border-transparent text-ink-soft hover:border-line-strong hover:text-ink' }}"
+                    >
+                        Terbaru
+                    </a>
+
+                    @foreach ($allCategories as $navCategory)
+                        @php
+                            $isActive = $activeCategory?->is($navCategory);
+                        @endphp
+                        <a
+                            href="{{ route('categories.show', $navCategory) }}"
+                            class="flex shrink-0 items-center border-b-2 px-3 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] transition {{ $isActive ? 'border-accent text-accent' : 'border-transparent text-ink-soft hover:border-line-strong hover:text-ink' }}"
+                            @if ($isActive) aria-current="page" @endif
+                        >
+                            {{ $navCategory->name }}
+                        </a>
+                    @endforeach
                 </div>
-            </nav>
-        @endif
+            </div>
+        </nav>
     </header>
 
-    <!-- Backdrop -->
     <div
-        x-show="sidebarOpen"
+        x-show="menuOpen"
         x-transition.opacity
-        @click="sidebarOpen = false"
+        @click="menuOpen = false"
         style="display: none;"
-        class="fixed inset-0 bg-stone-900/50 z-40"
+        class="fixed inset-0 z-40 bg-ink/55 backdrop-blur-[2px]"
         aria-hidden="true"
     ></div>
 
-    <!-- Category Sidebar -->
     <aside
-        x-show="sidebarOpen"
-        x-transition:enter="transition ease-out duration-200"
+        x-show="menuOpen"
+        x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="-translate-x-full"
         x-transition:enter-end="translate-x-0"
-        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="-translate-x-full"
         style="display: none;"
-        class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-white border-r border-stone-200 shadow-xl z-50 flex flex-col"
-        aria-label="Sidebar kategori"
+        class="fixed inset-y-0 left-0 z-50 flex w-[86vw] max-w-sm flex-col border-r border-line bg-paper-raised shadow-float"
+        aria-label="Menu navigasi"
     >
-        <div class="flex items-center justify-between px-5 h-16 border-b border-stone-200">
-            <span class="font-bold text-base text-stone-900">Semua Kategori</span>
+        <div class="flex items-center justify-between border-b border-line px-5 py-4">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                <x-application-logo class="h-8 w-8 text-ink" />
+                <span class="font-display text-lg font-extrabold uppercase tracking-tight">{{ config('app.name', 'Portal Berita') }}</span>
+            </a>
             <button
                 type="button"
-                @click="sidebarOpen = false"
-                class="p-1.5 rounded-md text-stone-500 hover:text-stone-900 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-red-600"
+                @click="menuOpen = false"
+                class="rounded border border-line p-2 text-ink-soft transition hover:border-ink hover:text-ink"
                 aria-label="Tutup menu"
             >
-                <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
                 </svg>
             </button>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-1">
-            <a
-                href="{{ route('home') }}"
-                class="block px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('home') ? 'bg-red-50 text-red-700' : 'text-stone-700 hover:bg-stone-100' }}"
-            >
-                Beranda
-            </a>
-
-            <div class="pt-2 mt-2 border-t border-stone-100 space-y-1">
-                @forelse ($sidebarCategories as $sidebarCategory)
+        <div class="flex-1 overflow-y-auto px-5 py-5">
+            <p class="label-mono">Telusuri kategori</p>
+            <nav class="mt-3 grid grid-cols-2 gap-2" aria-label="Semua kategori">
+                @forelse ($allCategories as $sidebarCategory)
                     @php
-                        $isSidebarActive = request()->routeIs('categories.show')
-                            && request()->route('category')?->is($sidebarCategory);
+                        $isSidebarActive = $activeCategory?->is($sidebarCategory);
                     @endphp
                     <a
                         href="{{ route('categories.show', $sidebarCategory) }}"
-                        class="block px-3 py-2 rounded-md text-sm transition {{ $isSidebarActive ? 'bg-red-50 text-red-700 font-semibold' : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900' }}"
+                        class="rounded border px-3 py-2.5 text-sm font-semibold transition {{ $isSidebarActive ? 'border-accent bg-accent-soft text-accent-dark' : 'border-line bg-white text-ink-soft hover:border-line-strong hover:text-ink' }}"
                     >
                         {{ $sidebarCategory->name }}
                     </a>
                 @empty
-                    <p class="px-3 py-2 text-sm text-stone-500">Belum ada kategori.</p>
+                    <p class="col-span-2 text-sm text-ink-muted">Belum ada kategori.</p>
                 @endforelse
+            </nav>
+
+            <div class="mt-7 border-t border-line pt-5">
+                <p class="label-mono">Jelajahi</p>
+                <div class="mt-3 space-y-1">
+                    <a href="{{ route('home') }}" class="flex items-center justify-between rounded px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-paper-deep hover:text-ink">
+                        Beranda
+                        <span class="font-mono text-[10px] text-ink-muted">01</span>
+                    </a>
+                    <a href="{{ route('home') }}#tren" class="flex items-center justify-between rounded px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-paper-deep hover:text-ink">
+                        Sedang ramai
+                        <span class="font-mono text-[10px] text-ink-muted">02</span>
+                    </a>
+                    @auth
+                        <a href="{{ route('profile.edit') }}" class="flex items-center justify-between rounded px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-paper-deep hover:text-ink">
+                            Pengaturan akun
+                            <span class="font-mono text-[10px] text-ink-muted">03</span>
+                        </a>
+                    @endauth
+                </div>
             </div>
-        </nav>
+        </div>
+
+        <div class="border-t border-line p-5">
+            @guest
+                <a href="{{ route('login') }}" class="btn-primary w-full">Masuk ke akun</a>
+                @if (\Illuminate\Support\Facades\Route::has('register'))
+                    <a href="{{ route('register') }}" class="mt-2 block text-center text-sm font-medium text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
+                        Belum punya akun? Daftar
+                    </a>
+                @endif
+            @endguest
+
+            @auth
+                <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold text-ink">{{ auth()->user()->name }}</p>
+                        <p class="truncate font-mono text-[10px] text-ink-muted">{{ auth()->user()->email }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn-outline px-3 py-2 text-xs">Keluar</button>
+                    </form>
+                </div>
+            @endauth
+        </div>
     </aside>
 </div>
