@@ -31,7 +31,7 @@
                 </div>
 
                 <a href="{{ route('home') }}" class="relative flex items-center">
-                    <x-application-logo class="h-10 w-auto" />
+                    <x-application-logo class="h-12 w-auto" />
                 </a>
 
                 <div class="relative max-w-md">
@@ -64,7 +64,7 @@
                 <div class="w-full max-w-md">
                     <div class="mb-8 flex items-center gap-3 lg:hidden">
                         <a href="{{ route('home') }}" class="flex items-center">
-                            <x-application-logo class="h-8 w-auto" />
+                            <x-application-logo class="h-10 w-auto" />
                         </a>
                     </div>
 

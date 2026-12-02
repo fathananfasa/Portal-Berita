@@ -32,7 +32,7 @@
 
         @if (! $lead)
             <div class="mt-10 border border-line bg-paper-raised px-6 py-16 text-center">
-                <x-application-logo class="mx-auto h-8 w-auto opacity-60" />
+                <x-application-logo class="mx-auto h-10 w-auto opacity-60" />
                 <h2 class="mt-5 font-display text-2xl font-extrabold tracking-tight text-ink">Belum ada artikel</h2>
                 <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
                     Kategori {{ $category->name }} belum memiliki artikel terbit. Jelajahi kategori lain atau kembali ke beranda.

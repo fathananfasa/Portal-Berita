@@ -78,7 +78,7 @@
 
             @if ($comments->isEmpty())
                 <div class="px-6 py-16 text-center">
-                    <x-application-logo class="mx-auto h-8 w-auto opacity-60" />
+                    <x-application-logo class="mx-auto h-10 w-auto opacity-60" />
                     <h2 class="mt-4 font-display text-xl font-bold text-ink">Belum ada komentar.</h2>
                     <p class="mx-auto mt-1.5 max-w-sm text-sm text-ink-muted">
                         {{ $search !== ''

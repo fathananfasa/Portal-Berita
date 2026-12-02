@@ -1,4 +1,4 @@
-@props(['class' => 'h-9 w-auto'])
+@props(['class' => 'h-10 w-auto'])
 
 <img
     src="{{ asset('assets/winnicode.webp') }}"

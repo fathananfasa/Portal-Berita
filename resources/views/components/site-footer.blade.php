@@ -7,7 +7,7 @@
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
                 <a href="{{ route('home') }}" class="inline-flex items-center">
-                    <x-application-logo class="h-10 w-auto" />
+                    <x-application-logo class="h-12 w-auto" />
                 </a>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/65">
                     Berita terkini yang terkurasi, disusun agar mudah ditemukan dan nyaman dibaca. Diskusi pembaca hidup di setiap artikel.

@@ -32,7 +32,7 @@
                             </svg>
                         </button>
                         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                            <x-application-logo class="h-6 w-auto" />
+                            <x-application-logo class="h-8 w-auto" />
                             <span class="font-display text-sm font-extrabold uppercase tracking-tight">Ruang Redaksi</span>
                         </a>
                     </div>
@@ -58,7 +58,7 @@
             >
                 <div class="flex h-16 items-center justify-between border-b border-paper/10 px-5">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                        <x-application-logo class="h-7 w-auto" />
+                        <x-application-logo class="h-9 w-auto" />
                         <span class="flex flex-col leading-none">
                             <span class="font-display text-sm font-extrabold uppercase tracking-tight">Ruang Redaksi</span>
                             <span class="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-paper/45">{{ config('app.name', 'WinniCode') }}</span>
