@@ -8,21 +8,37 @@ use App\Http\Requests\Admin\UpdateArticleRequest;
 use App\Models\Article;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ArticleController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $status = $request->query('status');
+        $search = trim((string) $request->query('q'));
+
         $articles = Article::with(['category', 'author'])
+            ->when(in_array($status, ['published', 'draft'], true), fn ($query) => $query->where('status', $status))
+            ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
             ->latest('updated_at')
             ->latest('id')
-            ->paginate(15);
+            ->paginate(15)
+            ->withQueryString();
+
+        $counts = [
+            'all' => Article::count(),
+            'published' => Article::published()->count(),
+            'draft' => Article::where('status', 'draft')->count(),
+        ];
 
         return view('admin.articles.index', [
             'articles' => $articles,
+            'counts' => $counts,
+            'status' => $status,
+            'search' => $search,
         ]);
     }
 
