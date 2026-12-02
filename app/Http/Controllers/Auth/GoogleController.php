@@ -24,12 +24,15 @@ class GoogleController extends Controller
     public function callback(Request $request, ResolveGoogleIdentity $resolver): RedirectResponse
     {
         try {
-            $googleUser = Socialite::driver('google')->user();
-        } catch (Throwable) {
-            return redirect()->route('login')->withErrors([
-                'email' => 'Gagal melakukan autentikasi dengan Google. Silakan coba lagi.',
-            ]);
-        }
+    $googleUser = Socialite::driver('google')->user();
+} catch (Throwable $e) {
+    report($e); // tulis ke storage/logs/laravel.log
+    logger()->error('Google OAuth gagal: '.get_class($e).' - '.$e->getMessage());
+
+    return redirect()->route('login')->withErrors([
+        'email' => 'Gagal melakukan autentikasi dengan Google. Silakan coba lagi.',
+    ]);
+}
 
         $providerId = (string) $googleUser->getId();
         $email = (string) $googleUser->getEmail();

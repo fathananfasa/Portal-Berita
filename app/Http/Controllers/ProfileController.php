@@ -41,20 +41,28 @@ class ProfileController extends Controller
      * Delete the user's account.
      */
     public function destroy(Request $request): RedirectResponse
-    {
+{
+    $user = $request->user();
+
+    if ($user->google_id) {
+        $request->validateWithBag('userDeletion', [
+            'confirmation' => ['required', 'in:HAPUS'],
+        ], [
+            'confirmation.in' => 'Ketik HAPUS dengan huruf kapital untuk konfirmasi.',
+        ]);
+    } else {
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
-
-        $user = $request->user();
-
-        Auth::logout();
-
-        $user->delete();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return Redirect::to('/');
     }
+
+    Auth::logout();
+
+    $user->delete();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return Redirect::to('/');
+}
 }

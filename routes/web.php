@@ -16,9 +16,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/kategori/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
 Route::get('/artikel/{article:slug}', [ArticleController::class, 'show'])->scopeBindings()->name('articles.show');
 
+// routes/web.php
 Route::get('/dashboard', function () {
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'verified'])->name('home');
 
 Route::middleware('auth')->group(function () {
     Route::post('/artikel/{article:slug}/komentar', [CommentController::class, 'store'])
