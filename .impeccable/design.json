@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00+07:00",
+  "title": "Design System: Portal Berita",
+  "extensions": {
+    "colorMeta": {
+      "vermilion-signal": {
+        "role": "primary",
+        "displayName": "Vermilion Signal",
+        "canonical": "#C8401A",
+        "tonalRamp": ["#4A1508", "#6E1F0C", "#932A11", "#C8401A", "#DA6242", "#E88A70", "#F2B6A3", "#FBE2D9"]
+      },
+      "ledger-paper": {
+        "role": "neutral",
+        "displayName": "Ledger Paper",
+        "canonical": "#EEEFE7",
+        "tonalRamp": ["#2B2F28", "#4A5046", "#6C7367", "#8F978A", "#B2B8A6", "#C9CEBE", "#DEE1D5", "#F4F5EE"]
+      },
+      "deep-ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#111A15",
+        "tonalRamp": ["#050806", "#0A100C", "#111A15", "#22322A", "#39463F", "#5F6A62", "#8D968F", "#C9CEC9"]
+      },
+      "reading-ink": {
+        "role": "neutral",
+        "displayName": "Reading Ink",
+        "canonical": "#1C2620",
+        "tonalRamp": ["#0B0F0C", "#141B16", "#1C2620", "#2D3A33", "#3F4D45", "#5A675F", "#87918A", "#C3C9C4"]
+      },
+      "press-moss": {
+        "role": "secondary",
+        "displayName": "Press Moss",
+        "canonical": "#1E4638",
+        "tonalRamp": ["#061410", "#0C241C", "#133028", "#1E4638", "#2F6552", "#4C8A72", "#8AB5A3", "#DCE6DA"]
+      },
+      "signal-wash": {
+        "role": "primary-soft",
+        "displayName": "Signal Wash",
+        "canonical": "#F4DDD2",
+        "tonalRamp": ["#4A1508", "#7A2A16", "#A43010", "#C8401A", "#DC7257", "#E99E89", "#F4C8B9", "#FDF1EB"]
+      },
+      "moss-wash": {
+        "role": "secondary-soft",
+        "displayName": "Moss Wash",
+        "canonical": "#DCE6DA",
+        "tonalRamp": ["#061410", "#133028", "#1E4638", "#3A6E5B", "#629480", "#9BBFAF", "#DCE6DA", "#F3F8F1"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lead headlines, page titles, and the large numbers in the admin ledger strip."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and admin page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, list, and table headlines."
+      },
+      "body": {
+        "displayName": "Reading Body",
+        "purpose": "Article body copy only, held to 68ch."
+      },
+      "ui": {
+        "displayName": "Interface",
+        "purpose": "Buttons, navigation, form labels, and compact table content."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Category and archive page headlines."
+      },
+      "article-title": {
+        "displayName": "Article Title",
+        "purpose": "The headline of a story page above the reading column."
+      },
+      "lead-title": {
+        "displayName": "Lead Title",
+        "purpose": "Homepage lead story on narrow viewports."
+      },
+      "logo": {
+        "displayName": "Logo",
+        "purpose": "The masthead wordmark at desktop width."
+      },
+      "logo-compact": {
+        "displayName": "Compact Logo",
+        "purpose": "The masthead wordmark below the md breakpoint."
+      },
+      "ui-reading": {
+        "displayName": "UI Reading",
+        "purpose": "Comment bodies and dense list headlines."
+      },
+      "editor-body": {
+        "displayName": "Editor Body",
+        "purpose": "The admin article textarea, pinned at 16px to avoid mobile zoom."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Kickers, categories, dates, ranks, counts, and statuses."
+      },
+      "label-compact": {
+        "displayName": "Compact Mono Label",
+        "purpose": "Inline chips, tab counts, and dense table metadata."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Dense admin table headers and secondary status text."
+      },
+      "nano": {
+        "displayName": "Nano",
+        "purpose": "Superscript ordinals and other decorative numerals only."
+      },
+      "avatar": {
+        "displayName": "Avatar Initial",
+        "purpose": "Comment author initials."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 0 rgba(17, 26, 21, 0.05), 0 16px 32px -24px rgba(17, 26, 21, 0.45)",
+        "purpose": "Rare hover lift and composed panels."
+      },
+      {
+        "name": "float",
+        "value": "0 2px 0 rgba(17, 26, 21, 0.04), 0 24px 48px -28px rgba(17, 26, 21, 0.4)",
+        "purpose": "Drawers, dropdowns, modals, and the mobile category rail."
+      }
+    ],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrances and panel transitions." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Hover and state transitions." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Color, border, and small state changes." },
+      { "name": "duration-entry", "value": "600ms", "purpose": "The single authored story entrance on the home lead." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single vermilion action per cluster, used for publish, save, and enter.",
+      "html": "<button class=\"ds-btn-primary\">Simpan draf</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 2px; background: #C8401A; color: #FFFFFF; padding: 10px 16px; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #A43010; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #C8401A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A secondary action on paper, framed by a strong hairline.",
+      "html": "<button class=\"ds-btn-outline\">Sunting</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #B2B8A6; border-radius: 2px; background: #F8F9F3; color: #111A15; padding: 10px 16px; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: #FFFFFF; border-color: #111A15; } .ds-btn-outline:focus-visible { outline: 2px solid #C8401A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White paper field on a strong hairline, with a vermilion focus ring.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-field\">Judul artikel</label><input id=\"ds-field\" class=\"ds-field\" type=\"text\" placeholder=\"Tulis judul yang jelas dan spesifik\">",
+      "css": ".ds-field-label { display: block; color: #39463F; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 6px; } .ds-field { width: 100%; border: 1px solid #B2B8A6; border-radius: 2px; background: #FFFFFF; color: #111A15; padding: 10px 14px; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.4; transition: border-color 150ms, box-shadow 150ms; } .ds-field::placeholder { color: #5F6A62; } .ds-field:focus { outline: none; border-color: #C8401A; box-shadow: 0 0 0 1px #C8401A; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Mono uppercase category or status slug with a hairline frame.",
+      "html": "<span class=\"ds-chip\">Kesehatan</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #D2D5C6; border-radius: 2px; background: transparent; color: #39463F; padding: 4px 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; }"
+    },
+    {
+      "name": "Public Masthead",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Three-tier news masthead: ink utility strip, paper brand row, and a ruled category rail.",
+      "html": "<header class=\"ds-masthead\"><div class=\"ds-masthead-utility\"><span>Rabu, 2 Desember 2026</span><span>Edisi Digital &middot; Tren 7 Hari</span></div><div class=\"ds-masthead-brand\"><strong>PORTAL BERITA</strong><span class=\"ds-masthead-search\">Cari berita, topik, atau peristiwa</span></div><nav class=\"ds-masthead-rail\"><span class=\"ds-masthead-active\">Terbaru</span><span>Politik</span><span>Ekonomi</span><span>Olahraga</span></nav></header>",
+      "css": ".ds-masthead { border-bottom: 1px solid #D2D5C6; background: #F8F9F3; color: #111A15; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; } .ds-masthead-utility { display: flex; justify-content: space-between; gap: 16px; background: #111A15; color: rgba(238, 239, 231, 0.7); padding: 8px 24px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; } .ds-masthead-brand { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 24px; } .ds-masthead-brand strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; } .ds-masthead-search { flex: 0 1 320px; border: 1px solid #B2B8A6; background: #FFFFFF; color: #5F6A62; padding: 9px 12px; font-size: 13px; } .ds-masthead-rail { display: flex; gap: 4px; border-top: 1px solid #D2D5C6; padding: 0 24px; overflow-x: auto; } .ds-masthead-rail span { flex: 0 0 auto; border-bottom: 2px solid transparent; padding: 12px; color: #39463F; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; } .ds-masthead-rail .ds-masthead-active { border-bottom-color: #C8401A; color: #C8401A; }"
+    },
+    {
+      "name": "Admin Ledger Strip",
+      "kind": "custom",
+      "refersTo": "ledger-strip",
+      "description": "The dashboard's single bordered stat strip; first cell is ink-filled, remaining cells are divided by hairlines.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-cell ds-ledger-dark\"><span class=\"ds-ledger-label\">Total artikel</span><strong>14</strong><span class=\"ds-ledger-note\">Semua status</span></div><div class=\"ds-ledger-cell\"><span class=\"ds-ledger-label\">Terbit</span><strong>13</strong><span class=\"ds-ledger-note\">Tampil di publik</span></div><div class=\"ds-ledger-cell\"><span class=\"ds-ledger-label\">Draf</span><strong>1</strong><span class=\"ds-ledger-note\">Menunggu terbit</span></div></div>",
+      "css": ".ds-ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #D2D5C6; background: #F8F9F3; font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; } .ds-ledger-cell { display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #D2D5C6; padding: 16px 20px; } .ds-ledger-cell:first-child { border-left: 0; } .ds-ledger-dark { background: #111A15; color: #EEEFE7; } .ds-ledger-label { color: #5F6A62; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; } .ds-ledger-dark .ds-ledger-label { color: rgba(238, 239, 231, 0.5); } .ds-ledger-cell strong { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; } .ds-ledger-note { color: #5F6A62; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; } .ds-ledger-dark .ds-ledger-note { color: rgba(238, 239, 231, 0.45); }"
+    },
+    {
+      "name": "Article Cover Fallback",
+      "kind": "card",
+      "refersTo": "article-cover",
+      "description": "The patterned placeholder that stands in for a missing article image without pretending to be photography.",
+      "html": "<div class=\"ds-cover\"><span class=\"ds-cover-category\">Kesehatan</span><span class=\"ds-cover-letter\">N</span></div>",
+      "css": ".ds-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 16 / 10; border: 1px solid #D2D5C6; background-color: #E1E3D7; background-image: linear-gradient(135deg, rgba(30, 70, 56, 0.12) 25%, transparent 25%), linear-gradient(225deg, rgba(30, 70, 56, 0.12) 25%, transparent 25%), linear-gradient(45deg, rgba(200, 64, 26, 0.08) 25%, transparent 25%); background-size: 24px 24px; } .ds-cover-category { color: rgba(30, 70, 56, 0.6); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; } .ds-cover-letter { color: rgba(30, 70, 56, 0.3); font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; font-size: 44px; font-weight: 800; line-height: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board Newsroom",
+    "overview": "Portal Berita behaves like a well-run newsroom's departure board: cool ledger paper, dense but orderly columns, and a single vermilion signal that tells you where the story is leaving from. Nothing glows, nothing shouts. Hierarchy comes from scale, rules, and weight, so a reader on a phone can find the lead story in one glance and settle into a long read without visual fatigue.\n\nThe system is deliberately cool-toned rather than warm-cream, and editorial rather than dashboard-generic. Public pages read like a printed broadsheet that learned responsive layout; admin pages read like the same newsroom's working ledger, where status is always legible and the next action is always one click away. Character lives in the type pairing, the hairline grid, and the rare signal orange, not in decoration.",
+    "keyCharacteristics": [
+      "Cool paper neutrals with deep green-black ink and one hot vermilion signal.",
+      "Bricolage Grotesque for structure, Source Serif 4 for the reading column, IBM Plex Mono for metadata.",
+      "Hairline rules and tonal layering instead of rounded cards and drop shadows.",
+      "Two densities: generous public reading rhythm, compact admin scanning rhythm.",
+      "Sharp, nearly square geometry with deliberate 2px corners."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Vermilion is reserved for action, active state, or editorial emphasis. It never becomes a background for large reading areas, and never appears twice in the same visual cluster without a clear hierarchy between the two.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cool Paper Rule",
+        "body": "Neutrals stay on the green-grey side of paper. Warm cream, beige, and parchment are off-system; they flatten the contrast with vermilion and make long reads feel dusty.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Bricolage runs the interface; Source Serif runs the story. Never set body copy in the display face, and never set navigation or controls in the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Metadata Rule",
+        "body": "IBM Plex Mono appears only where the content is a slug, rank, date, count, or status. It is never used for sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Before Shadow Rule",
+        "body": "If a boundary can be expressed with a 1px line or a tonal step, it must not use a shadow. Shadows imply something left the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the page ground on Ledger Paper and lift panels with Newsprint Raised plus a hairline.",
+      "Do reserve vermilion for action, active state, and one editorial accent per cluster.",
+      "Do set article copy in Source Serif 4 at 1.1875rem/1.72 and cap it at 68ch.",
+      "Do use mono uppercase labels for dates, categories, ranks, counts, and statuses.",
+      "Do keep controls at a 2px radius and separate structure with 1px rules.",
+      "Do make the primary action visible in every admin view, including mobile."
+    ],
+    "donts": [
+      "Don't introduce warm cream, beige, or parchment backgrounds.",
+      "Don't use large soft shadows, glassmorphism, or floating rounded cards.",
+      "Don't set sentences in IBM Plex Mono or body copy in Bricolage Grotesque.",
+      "Don't use vermilion as a large fill behind reading content.",
+      "Don't add a second accent hue; moss is identity, not a competing action color.",
+      "Don't hide status behind color alone; pair every status chip with a text label."
+    ]
+  }
+}

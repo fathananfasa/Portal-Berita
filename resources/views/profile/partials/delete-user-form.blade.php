@@ -1,26 +1,28 @@
-<section class="space-y-6">
+<section class="space-y-5">
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Delete Account') }}
+        <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal-red">Zona berbahaya</p>
+        <h2 class="mt-1.5 font-display text-xl font-bold tracking-[-0.02em] text-ink">
+            Hapus akun
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+        <p class="mt-1.5 max-w-lg text-sm leading-relaxed text-ink-soft">
+            Setelah dihapus, profil, komentar, dan seluruh data akunmu hilang permanen dan tidak bisa dipulihkan.
         </p>
     </header>
 
     <x-danger-button
         x-data=""
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+    >Hapus akun saya</x-danger-button>
 
     <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+        <form method="post" action="{{ route('profile.destroy') }}" class="p-6 sm:p-7">
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-medium text-gray-900">
-                {{ __('Are you sure you want to delete your account?') }}
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-signal-red">Konfirmasi terakhir</p>
+            <h2 class="mt-2 font-display text-xl font-bold tracking-[-0.02em] text-ink">
+                Yakin ingin menghapus akun?
             </h2>
 
             @if (auth()->user()->google_id)
@@ -62,13 +64,13 @@
                 </div>
             @endif
 
-            <div class="mt-6 flex justify-end">
+            <div class="mt-6 flex flex-wrap justify-end gap-3 border-t border-line pt-5">
                 <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
+                    Batal
                 </x-secondary-button>
 
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
+                <x-danger-button>
+                    Hapus akun permanen
                 </x-danger-button>
             </div>
         </form>

@@ -4,33 +4,35 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="theme-color" content="#EEEFE7">
 
         <title>@yield('title', config('app.name', 'Portal Berita'))</title>
+        <meta name="description" content="@yield('description', 'Berita terkini yang terkurasi, mudah ditemukan dan nyaman dibaca.')">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
-        <!-- Scripts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
+
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-stone-50 text-stone-900">
-        <div class="min-h-screen flex flex-col">
+    <body class="min-h-screen bg-paper font-sans text-ink antialiased">
+        <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper">
+            Lewati ke konten
+        </a>
+
+        <div class="flex min-h-screen flex-col">
             <x-site-navbar
                 :sidebar-categories="$sidebarCategories ?? null"
                 :recent-categories="$recentCategories ?? null"
             />
 
-            <main class="flex-1">
+            <main id="konten" class="flex-1">
                 @yield('content')
             </main>
 
-            <footer class="border-t border-stone-200 bg-white mt-16">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs text-stone-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'Portal Berita') }}</span>
-                    <span>Berita terkini &amp; terkurasi</span>
-                </div>
-            </footer>
+            <x-site-footer />
         </div>
     </body>
 </html>

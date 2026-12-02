@@ -1,44 +1,43 @@
-<x-guest-layout>
-    <div class="mb-4">
-        <h1 class="text-lg font-semibold text-gray-900">Login Admin</h1>
-        <p class="mt-1 text-sm text-gray-600">Masuk menggunakan email dan kata sandi administrator.</p>
+<x-guest-layout context="admin">
+    <div>
+        <p class="label-mono">Ruang Redaksi</p>
+        <h1 class="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">Masuk sebagai admin</h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Gunakan email dan kata sandi administrator untuk mengelola artikel dan komentar.
+        </p>
     </div>
 
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-auth-session-status class="mt-5" :status="session('status')" />
 
-    <form method="POST" action="{{ route('admin.login.store') }}">
+    <form method="POST" action="{{ route('admin.login.store') }}" class="mt-6 space-y-4">
         @csrf
 
         <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-text-input id="email" class="mt-1.5 block w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="admin@portal.test" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input
-                id="password"
-                class="block mt-1 w-full"
-                type="password"
-                name="password"
-                required
-                autocomplete="current-password"
-            />
+        <div>
+            <x-input-label for="password" :value="__('Kata sandi')" />
+            <x-text-input id="password" class="mt-1.5 block w-full" type="password" name="password" required autocomplete="current-password" placeholder="Kata sandi administrator" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        <label for="remember_me" class="inline-flex items-center gap-2.5">
+            <input id="remember_me" type="checkbox" class="rounded border-line-strong text-accent shadow-sm focus:ring-accent" name="remember">
+            <span class="text-sm text-ink-soft">Ingat saya di perangkat ini</span>
+        </label>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                Masuk sebagai Admin
-            </x-primary-button>
-        </div>
+        <button type="submit" class="btn-ink w-full py-2.5">
+            Masuk ke panel admin
+        </button>
     </form>
+
+    <p class="mt-6 border-t border-line pt-5 text-center text-sm text-ink-muted">
+        Bukan admin?
+        <a class="font-semibold text-ink underline decoration-line-strong underline-offset-4 transition hover:text-accent-dark" href="{{ route('home') }}">
+            Kembali ke situs
+        </a>
+    </p>
 </x-guest-layout>

@@ -13,18 +13,28 @@
     $items ??= collect();
 @endphp
 
-<section aria-labelledby="recommendations-heading" class="space-y-6">
-    <div class="border-b-2 border-stone-900 pb-3">
-        <h2 id="recommendations-heading" class="text-xl font-bold tracking-tight text-stone-900">
-            Rekomendasi berita
-        </h2>
+<section aria-labelledby="recommendations-heading">
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+        <div>
+            <h2 id="recommendations-heading" class="font-display text-2xl font-extrabold tracking-tight text-ink">
+                Rekomendasi berita
+            </h2>
+            <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                Pilihan dari yang sedang ramai dan yang baru terbit
+            </p>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+            {{ $items->count() }} berita
+        </span>
     </div>
 
     @if ($items->isEmpty())
-        <p class="text-sm text-stone-500">
+        <p class="mt-6 text-sm text-ink-muted">
             Belum ada rekomendasi berita lainnya.
         </p>
     @else
-        <x-trending-carousel :articles="$items" />
+        <div class="mt-6">
+            <x-trending-carousel :articles="$items" />
+        </div>
     @endif
 </section>

@@ -1,75 +1,65 @@
 @props([
     'articles' => collect(),
+    'tone' => 'light',
+    'ranked' => false,
 ])
 
 @if ($articles->isNotEmpty())
-    <div class="trending-carousel overflow-hidden">
+    <div class="trending-carousel overflow-hidden" aria-label="Berita pilihan, bergulir otomatis">
         <div class="trending-carousel-track">
             @foreach ([false, true] as $isDuplicate)
-                <div
-                    class="flex gap-4 pr-4 shrink-0"
-                    @if ($isDuplicate) aria-hidden="true" @endif
-                >
-                    @foreach ($articles as $item)
+                <div class="flex shrink-0 gap-4 pr-4" @if ($isDuplicate) aria-hidden="true" @endif>
+                    @foreach ($articles as $index => $item)
                         @php
                             $itemUrl = route('articles.show', $item);
-                            $itemImageUrl = null;
-                            if ($item->image_path) {
-                                $itemImageUrl = \Illuminate\Support\Str::startsWith($item->image_path, ['http://', 'https://', '/'])
-                                    ? $item->image_path
-                                    : \Illuminate\Support\Facades\Storage::disk('public')->url($item->image_path);
-                            }
+                            $rank = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         @endphp
 
-                        <article class="w-64 sm:w-72 shrink-0 group bg-white border border-stone-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        @if ($tone === 'dark')
                             <a
                                 href="{{ $itemUrl }}"
                                 @if ($isDuplicate) tabindex="-1" @endif
-                                class="block overflow-hidden bg-stone-100"
+                                class="group flex w-[19rem] shrink-0 items-start gap-3 border-l border-paper/20 py-1 pl-4 pr-2 transition hover:border-accent sm:w-[22rem]"
                             >
-                                @if ($itemImageUrl)
-                                    <img
-                                        src="{{ $itemImageUrl }}"
-                                        alt="{{ $isDuplicate ? '' : $item->title }}"
-                                        class="w-full h-36 object-cover group-hover:scale-[1.02] transition duration-300"
-                                    />
-                                @else
-                                    <div class="w-full h-36 bg-stone-200 flex items-center justify-center text-stone-400 text-xs">
-                                        Tanpa gambar
-                                    </div>
-                                @endif
-                            </a>
-
-                            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between gap-2 text-[11px]">
-                                        @if ($item->category)
-                                            <span class="font-semibold uppercase tracking-wide text-red-700 truncate">
-                                                {{ $item->category->name }}
-                                            </span>
-                                        @endif
-
+                                <span class="mt-0.5 font-mono text-[13px] font-medium leading-none text-accent">
+                                    {{ $rank }}
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="block font-mono text-[9px] uppercase tracking-[0.14em] text-paper/45">
+                                        {{ $item->category?->name ?? 'Berita' }}
+                                    </span>
+                                    <span class="mt-1 block font-display text-[15px] font-semibold leading-snug tracking-tight text-paper/80 transition group-hover:text-paper">
+                                        {{ $item->title }}
+                                    </span>
+                                    <span class="mt-2 block font-mono text-[9px] uppercase tracking-[0.1em] text-paper/40">
                                         @if ($item->published_at)
-                                            <time
-                                                datetime="{{ $item->published_at->toIso8601String() }}"
-                                                class="text-stone-500 shrink-0"
-                                            >
-                                                {{ $item->published_at->format('d M Y') }}
-                                            </time>
+                                            {{ $item->published_at->translatedFormat('j M') }} &middot;
+                                        @endif
+                                        {{ $item->readingMinutes() }} menit baca
+                                    </span>
+                                </span>
+                            </a>
+                        @else
+                            <article class="group w-[17rem] shrink-0 sm:w-[19rem]">
+                                <a href="{{ $itemUrl }}" @if ($isDuplicate) tabindex="-1" @endif class="block overflow-hidden border border-line">
+                                    <x-article-cover :article="$item" class="aspect-[16/10] w-full" />
+                                </a>
+
+                                <div class="mt-3">
+                                    <div class="flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-muted">
+                                        <span class="text-accent-dark">{{ $item->category?->name ?? 'Berita' }}</span>
+                                        @if ($item->published_at)
+                                            <time datetime="{{ $item->published_at->toIso8601String() }}">{{ $item->published_at->translatedFormat('j M') }}</time>
                                         @endif
                                     </div>
-
-                                    <h3 class="text-sm font-semibold leading-snug text-stone-900 group-hover:text-red-700 transition line-clamp-2">
-                                        <a
-                                            href="{{ $itemUrl }}"
-                                            @if ($isDuplicate) tabindex="-1" @endif
-                                        >
+                                    <h3 class="mt-1.5 line-clamp-2 font-display text-[15px] font-bold leading-snug tracking-tight text-ink transition group-hover:text-accent-dark">
+                                        <a href="{{ $itemUrl }}" @if ($isDuplicate) tabindex="-1" @endif>
                                             {{ $item->title }}
                                         </a>
                                     </h3>
                                 </div>
-                            </div>
-                        </article>
+                            </article>
+                        @endif
                     @endforeach
                 </div>
             @endforeach

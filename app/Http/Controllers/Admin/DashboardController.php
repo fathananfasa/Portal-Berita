@@ -19,6 +19,7 @@ class DashboardController extends Controller
             'draftArticles' => Article::where('status', 'draft')->count(),
             'totalCategories' => Category::count(),
             'totalComments' => Comment::count(),
+            'hiddenComments' => Comment::where('is_hidden', true)->count(),
             'totalViews' => ArticleView::count(),
         ];
 
@@ -28,9 +29,16 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        $recentComments = Comment::with(['article', 'user'])
+            ->latest('created_at')
+            ->latest('id')
+            ->take(4)
+            ->get();
+
         return view('admin.dashboard', [
             'stats' => $stats,
             'recentArticles' => $recentArticles,
+            'recentComments' => $recentComments,
         ]);
     }
 }

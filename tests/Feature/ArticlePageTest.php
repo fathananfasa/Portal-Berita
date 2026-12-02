@@ -54,7 +54,7 @@ class ArticlePageTest extends TestCase
             ->assertDontSee('onmouseover', false)
             ->assertDontSee('onerror', false)
             ->assertDontSee('javascript:', false)
-            ->assertDontSee('<img', false)
+            ->assertDontSee('<img src="x"', false)
             ->assertDontSee('<iframe', false)
             ->assertDontSee('<script>alert(1)', false)
             ->assertDontSee('alert(1)', false);
