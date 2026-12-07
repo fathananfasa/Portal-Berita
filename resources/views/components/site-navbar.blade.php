@@ -37,7 +37,7 @@
     <header class="border-b border-line bg-paper-raised">
         <div class="wrap">
             <div class="flex items-center gap-3 py-4 md:gap-8 md:py-5">
-                <a href="{{ route('home') }}" class="group flex shrink-0 flex-col items-start leading-none" aria-label="{{ config('app.name', 'WinniCode') }} — beranda">
+                <a href="{{ route('home') }}" class="group flex shrink-0 flex-col items-start leading-none" aria-label="{{ config('app.name', 'Gaskabar') }} — beranda">
                     <x-application-logo class="h-10 w-auto shrink-0 transition group-hover:opacity-75 md:h-12" />
                     <span class="mt-1.5 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-ink-muted sm:block">
                         Berita terkini &middot; terkurasi
